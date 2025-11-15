@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Cliente Registrado</h1>
+{%csrf_token%}
+    {% if datos %}
+        nombre: {{datos.nombre}} <br> <br>
+        correo: {{datos.correo}} <br><br>
+        año de nacimiento: {{datos.anioNac}} <br> <br>
+    {% endif %}
+    <p>
+    <a href={% url 'crear_cliente' %}>Nuevo cliente</a>
+    </p>
+    
+
+{% endblock %}

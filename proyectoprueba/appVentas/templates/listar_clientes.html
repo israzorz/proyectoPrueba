@@ -1,0 +1,28 @@
+{% extends "base2.html" %}
+
+{% block content %}
+<h1>Listado de Clientes</h1>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Correo</th>
+        <th>Acciones</th>
+    </tr>
+
+    {% for cliente in clientes %}
+    <tr>
+        <td>{{ cliente.id_cliente }}</td>
+        <td>{{ cliente.nombre }}</td>
+        <td>{{ cliente.email }}</td>
+        <td>
+            <a href="{% url 'actualizar_cliente' cliente.id_cliente %}">Modificar</a> |
+            <a href="{% url 'eliminar_cliente' cliente.id_cliente %}">Eliminar</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<p><a href="{% url 'crear_cliente' %}">Nuevo Cliente</a></p>
+{% endblock %}

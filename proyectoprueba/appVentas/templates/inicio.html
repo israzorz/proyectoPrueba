@@ -1,0 +1,17 @@
+{% extends "base2.html" %}
+{% block content %}
+
+<!-- Banner central -->
+<div class="text-center my-5">
+    <h2 class="mt-4">Bienvenido al Proyecto de Ventas</h2>
+    <p class="lead">Use los botones a continuación para acceder a Clientes, Tiendas y Compras.</p>
+</div>
+
+<!-- Botones principales -->
+<div class="d-flex justify-content-center flex-wrap gap-3 my-4">
+    <a href="{% url 'listar_clientes' %}" class="btn btn-primary btn-lg">Clientes</a>
+    <a href="{% url 'listar_tiendas' %}" class="btn btn-danger btn-lg">Tiendas</a>
+    <a href="{% url 'listar_compras' %}" class="btn btn-warning btn-lg text-white">Compras</a>
+</div>
+
+{% endblock %}

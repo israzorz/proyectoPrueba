@@ -1,0 +1,14 @@
+{% extends "base2.html" %}
+{% block content %}
+
+<h1>Modificar Tienda</h1>
+
+<form action="" method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit">Actualizar</button>
+    <button type="reset">Cancelar</button>
+</form>
+
+{% endblock %}

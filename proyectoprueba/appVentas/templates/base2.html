@@ -1,0 +1,71 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto de Ventas</title>
+
+    <!-- Bootstrap CSS local -->
+    <link rel="stylesheet" href="{% static 'bootstrap.min.css' %}">
+
+    <!-- Estilos personalizados -->
+    <style>
+        body {
+            padding-top: 70px; /* espacio para navbar fijo */
+        }
+        .btn-lg {
+            min-width: 120px;
+        }
+        .nav-buttons .btn {
+            margin: 0 5px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar fijo -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="{% url 'inicio' %}">Proyecto Ventas</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
+            aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+
+            <!-- Botones centrales -->
+            <div class="mx-auto nav-buttons">
+                <a href="{% url 'listar_clientes' %}" class="btn btn-primary btn-sm">Clientes</a>
+                <a href="{% url 'listar_tiendas' %}" class="btn btn-success btn-sm">Tiendas</a>
+                <a href="{% url 'listar_compras' %}" class="btn btn-warning btn-sm text-white">Compras</a>
+            </div>
+
+            <!-- Menú derecho: login/logout -->
+            <ul class="navbar-nav ms-auto">
+                {% if user.is_authenticated %}
+                    <li class="nav-item">
+                        <span class="nav-link">Bienvenido, {{ user.username }}</span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'logout' %}">Cerrar Sesión</a>
+                    </li>
+                {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'login' %}">Iniciar Sesión</a>
+                    </li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Contenido principal -->
+<div class="container mt-4">
+    {% block content %}
+    {% endblock %}
+</div>
+
+</body>
+</html>

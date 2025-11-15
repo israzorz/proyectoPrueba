@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Formulario de Participación</h1>
+
+<form method="post" novalidate>
+    {% csrf_token %}
+
+    <label for="nombreEquipo">Nombre del equipo:</label>
+    <input type="text" id="nombreEquipo" name="nombreEquipo" required
+           value="{{ datos.nombreEquipo|default:'' }}">
+<br><br>
+    <label for="nombreJefe">Seleccionar jefe del equipo:</label>
+    <select id="nombreJefe" name="nombreJefe" required>
+        <option value="" disabled selected>-- Elige un jefe --</option>
+        {% for n in nombres %}
+            <option value="{{ n }}" {% if datos and datos.nombreJefe == n %}selected{% endif %}>{{ n }}</option>
+        {% endfor %}
+    </select>
+<br><br>
+    <label for="membresia">Membresía (monto por miembro):</label>
+    <input type="number" id="membresia" name="membresia"
+           value="{{ datos.membresia|default:'' }}">
+<br><br>
+    <label for="cantidad">Cantidad de miembros:</label>
+    <input type="number" id="cantidad" name="cantidad" min="1"
+           value="{{ datos.cantidad|default:nombres|length }}">
+<br><br>
+    <button type="submit">Enviar</button>
+</form>
+
+{% if error %}
+    <div class="error">
+        <strong>Error:</strong> {{ error }}
+    </div>
+{% endif %}
+
+{% if datos and not error %}
+    <div class="resultado" >
+        <h2>Datos recibidos:</h2>
+        <p><strong>Nombre del equipo:</strong> {{ datos.nombreEquipo }}</p>
+        <p><strong>Jefe del equipo:</strong> {{ datos.nombreJefe }}</p>
+        <p><strong>Membresía (monto por miembro):</strong> {{ datos.membresia }}</p>
+        <p><strong>Cantidad de miembros:</strong> {{ datos.cantidad }}</p>
+        <p><strong>Total:</strong> {% widthratio datos.membresia 1 datos.cantidad %}</p>
+        <h3>Lista de miembros:</h3>
+        <ul>
+            {% for n in nombres %}
+                <li>{{ n }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endif %}
+
+{% endblock %}
+
